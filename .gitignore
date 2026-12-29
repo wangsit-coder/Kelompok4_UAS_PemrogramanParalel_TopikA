@@ -1,0 +1,7 @@
+.venv/
+.venv_wsl/
+__pycache__/
+*.pyc
+verified/topik_a/*.npy
+verified/topik_a/*.npz
+verified/topik_a/*.pkl

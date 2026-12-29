@@ -1,0 +1,52 @@
+
+=== CPU (MEDIAN & MEAN +- STD) ===
+CPU_Parallel   | Correlation | N=   10000 | p=1 | Med=   2.086 | Mean+-Std=   2.116 +-  0.133
+CPU_Parallel   | Correlation | N=   10000 | p=2 | Med=   1.276 | Mean+-Std=   1.379 +-  0.303
+CPU_Parallel   | Correlation | N=   10000 | p=4 | Med=   1.219 | Mean+-Std=   1.141 +-  0.179
+CPU_Parallel   | Correlation | N=   10000 | p=8 | Med=   1.188 | Mean+-Std=   1.178 +-  0.106
+CPU_Parallel   | Correlation | N=  100000 | p=1 | Med=  15.853 | Mean+-Std=  15.569 +-  1.880
+CPU_Parallel   | Correlation | N=  100000 | p=2 | Med=   8.627 | Mean+-Std=   9.185 +-  0.871
+CPU_Parallel   | Correlation | N=  100000 | p=4 | Med=   7.446 | Mean+-Std=   7.467 +-  1.748
+CPU_Parallel   | Correlation | N=  100000 | p=8 | Med=   5.448 | Mean+-Std=   5.929 +-  0.885
+CPU_Parallel   | Correlation | N= 1000000 | p=1 | Med= 145.403 | Mean+-Std= 145.568 +-  1.779
+CPU_Parallel   | Correlation | N= 1000000 | p=2 | Med=  99.118 | Mean+-Std= 101.477 +-  9.223
+CPU_Parallel   | Correlation | N= 1000000 | p=4 | Med=  64.595 | Mean+-Std=  66.906 +-  7.781
+CPU_Parallel   | Correlation | N= 1000000 | p=8 | Med=  55.694 | Mean+-Std=  55.848 +-  2.114
+CPU_Parallel   | Correlation | N=10000000 | p=1 | Med=2266.989 | Mean+-Std=2539.726 +- 775.849
+CPU_Parallel   | Correlation | N=10000000 | p=2 | Med=1446.773 | Mean+-Std=1531.621 +- 404.389
+CPU_Parallel   | Correlation | N=10000000 | p=4 | Med=1044.905 | Mean+-Std=1114.561 +- 180.052
+CPU_Parallel   | Correlation | N=10000000 | p=8 | Med=1403.094 | Mean+-Std=1302.565 +- 395.336
+CPU_Parallel   | FFT         | N=   10000 | p=1 | Med=   0.114 | Mean+-Std=   0.121 +-  0.021
+CPU_Parallel   | FFT         | N=   10000 | p=2 | Med=   0.121 | Mean+-Std=   0.132 +-  0.023
+CPU_Parallel   | FFT         | N=   10000 | p=4 | Med=   0.114 | Mean+-Std=   0.117 +-  0.012
+CPU_Parallel   | FFT         | N=   10000 | p=8 | Med=   0.113 | Mean+-Std=   0.113 +-  0.009
+CPU_Parallel   | FFT         | N=  100000 | p=1 | Med=   0.906 | Mean+-Std=   1.045 +-  0.335
+CPU_Parallel   | FFT         | N=  100000 | p=2 | Med=   0.962 | Mean+-Std=   0.948 +-  0.060
+CPU_Parallel   | FFT         | N=  100000 | p=4 | Med=   0.836 | Mean+-Std=   0.951 +-  0.265
+CPU_Parallel   | FFT         | N=  100000 | p=8 | Med=   0.898 | Mean+-Std=   1.244 +-  0.570
+CPU_Parallel   | FFT         | N= 1000000 | p=1 | Med=  11.962 | Mean+-Std=  12.346 +-  1.327
+CPU_Parallel   | FFT         | N= 1000000 | p=2 | Med=  12.879 | Mean+-Std=  12.768 +-  1.128
+CPU_Parallel   | FFT         | N= 1000000 | p=4 | Med=  11.936 | Mean+-Std=  13.123 +-  3.257
+CPU_Parallel   | FFT         | N= 1000000 | p=8 | Med=  12.049 | Mean+-Std=  11.799 +-  0.646
+CPU_Parallel   | FFT         | N=10000000 | p=1 | Med= 234.581 | Mean+-Std= 273.405 +- 84.699
+CPU_Parallel   | FFT         | N=10000000 | p=2 | Med= 303.266 | Mean+-Std= 350.574 +- 157.322
+CPU_Parallel   | FFT         | N=10000000 | p=4 | Med= 332.697 | Mean+-Std= 308.640 +- 60.997
+CPU_Parallel   | FFT         | N=10000000 | p=8 | Med= 449.587 | Mean+-Std= 383.939 +- 107.055
+CPU_Sequential | Correlation | N=   10000 | p=1 | Med=   1.517 | Mean+-Std=   1.538 +-  0.211
+CPU_Sequential | Correlation | N=  100000 | p=1 | Med=  13.935 | Mean+-Std=  14.299 +-  1.556
+CPU_Sequential | Correlation | N= 1000000 | p=1 | Med= 139.105 | Mean+-Std= 140.201 +-  3.442
+CPU_Sequential | Correlation | N=10000000 | p=1 | Med=2078.619 | Mean+-Std=2115.089 +- 476.397
+CPU_Sequential | FFT         | N=   10000 | p=1 | Med=   0.234 | Mean+-Std=   0.288 +-  0.112
+CPU_Sequential | FFT         | N=  100000 | p=1 | Med=   4.061 | Mean+-Std=   4.221 +-  0.885
+CPU_Sequential | FFT         | N= 1000000 | p=1 | Med=  35.474 | Mean+-Std=  38.862 +-  6.220
+CPU_Sequential | FFT         | N=10000000 | p=1 | Med= 628.903 | Mean+-Std= 628.905 +- 107.314
+
+=== GPU (MEDIAN & MEAN +- STD) ===
+GPU_T4         | Correlation | N=   10000 | p=1 | Med=   0.238 | Mean+-Std=   0.219 +-  0.057
+GPU_T4         | Correlation | N=  100000 | p=1 | Med=   0.482 | Mean+-Std=   0.489 +-  0.020
+GPU_T4         | Correlation | N= 1000000 | p=1 | Med=   3.875 | Mean+-Std=   3.856 +-  0.154
+GPU_T4         | Correlation | N=10000000 | p=1 | Med=  71.399 | Mean+-Std=  69.582 +-  3.203
+GPU_T4         | FFT         | N=   10000 | p=1 | Med=   0.202 | Mean+-Std=   0.247 +-  0.114
+GPU_T4         | FFT         | N=  100000 | p=1 | Med=   0.431 | Mean+-Std=   0.427 +-  0.009
+GPU_T4         | FFT         | N= 1000000 | p=1 | Med=   3.313 | Mean+-Std=   3.689 +-  0.865
+GPU_T4         | FFT         | N=10000000 | p=1 | Med=  51.625 | Mean+-Std=  51.856 +-  1.029
