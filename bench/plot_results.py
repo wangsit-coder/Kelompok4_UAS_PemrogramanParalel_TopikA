@@ -97,3 +97,19 @@ for idx, op in enumerate(["FFT", "Correlation"]):
 plt.tight_layout()
 plt.savefig("results/fig3_gpu_breakdown.png")
 print("\nGrafik selesai disimpan di results/fig1..fig3.png!")
+
+
+# Otomatis tulis ringkasan lengkap (Median & Mean +- Std) ke results/ringkasan_statistik.txt
+lines = []
+for name, path in [("CPU", "results/cpu_benchmark.csv"), ("GPU", "results/gpu_t4_benchmark.csv")]:
+    df_sub = pd.read_csv(path)
+    grp = df_sub.groupby(["platform", "operasi", "N", "p"])["waktu_total_ms"].agg(["median", "mean", "std"]).reset_index()
+    lines.append(f"\n=== {name} (MEDIAN & MEAN +- STD) ===")
+    for _, r in grp.iterrows():
+        pl, op, n, p = r["platform"], r["operasi"], int(r["N"]), int(r["p"])
+        med, m, s = r["median"], r["mean"], r["std"]
+        lines.append(f"{pl:14s} | {op:11s} | N={n:8d} | p={p} | Med={med:8.3f} | Mean+-Std={m:8.3f} +- {s:6.3f}")
+
+with open("results/ringkasan_statistik.txt", "w", encoding="utf-8") as out_f:
+    out_f.write("\n".join(lines).strip() + "\n")
+print("Ringkasan statistik otomatis diperbarui di results/ringkasan_statistik.txt!")

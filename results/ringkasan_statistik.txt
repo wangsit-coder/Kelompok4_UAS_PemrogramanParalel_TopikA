@@ -1,45 +1,44 @@
-
 === CPU (MEDIAN & MEAN +- STD) ===
-CPU_Parallel   | Correlation | N=   10000 | p=1 | Med=   2.086 | Mean+-Std=   2.116 +-  0.133
-CPU_Parallel   | Correlation | N=   10000 | p=2 | Med=   1.276 | Mean+-Std=   1.379 +-  0.303
-CPU_Parallel   | Correlation | N=   10000 | p=4 | Med=   1.219 | Mean+-Std=   1.141 +-  0.179
-CPU_Parallel   | Correlation | N=   10000 | p=8 | Med=   1.188 | Mean+-Std=   1.178 +-  0.106
-CPU_Parallel   | Correlation | N=  100000 | p=1 | Med=  15.853 | Mean+-Std=  15.569 +-  1.880
-CPU_Parallel   | Correlation | N=  100000 | p=2 | Med=   8.627 | Mean+-Std=   9.185 +-  0.871
-CPU_Parallel   | Correlation | N=  100000 | p=4 | Med=   7.446 | Mean+-Std=   7.467 +-  1.748
-CPU_Parallel   | Correlation | N=  100000 | p=8 | Med=   5.448 | Mean+-Std=   5.929 +-  0.885
-CPU_Parallel   | Correlation | N= 1000000 | p=1 | Med= 145.403 | Mean+-Std= 145.568 +-  1.779
-CPU_Parallel   | Correlation | N= 1000000 | p=2 | Med=  99.118 | Mean+-Std= 101.477 +-  9.223
-CPU_Parallel   | Correlation | N= 1000000 | p=4 | Med=  64.595 | Mean+-Std=  66.906 +-  7.781
-CPU_Parallel   | Correlation | N= 1000000 | p=8 | Med=  55.694 | Mean+-Std=  55.848 +-  2.114
-CPU_Parallel   | Correlation | N=10000000 | p=1 | Med=2266.989 | Mean+-Std=2539.726 +- 775.849
-CPU_Parallel   | Correlation | N=10000000 | p=2 | Med=1446.773 | Mean+-Std=1531.621 +- 404.389
-CPU_Parallel   | Correlation | N=10000000 | p=4 | Med=1044.905 | Mean+-Std=1114.561 +- 180.052
-CPU_Parallel   | Correlation | N=10000000 | p=8 | Med=1403.094 | Mean+-Std=1302.565 +- 395.336
-CPU_Parallel   | FFT         | N=   10000 | p=1 | Med=   0.114 | Mean+-Std=   0.121 +-  0.021
-CPU_Parallel   | FFT         | N=   10000 | p=2 | Med=   0.121 | Mean+-Std=   0.132 +-  0.023
-CPU_Parallel   | FFT         | N=   10000 | p=4 | Med=   0.114 | Mean+-Std=   0.117 +-  0.012
-CPU_Parallel   | FFT         | N=   10000 | p=8 | Med=   0.113 | Mean+-Std=   0.113 +-  0.009
-CPU_Parallel   | FFT         | N=  100000 | p=1 | Med=   0.906 | Mean+-Std=   1.045 +-  0.335
-CPU_Parallel   | FFT         | N=  100000 | p=2 | Med=   0.962 | Mean+-Std=   0.948 +-  0.060
-CPU_Parallel   | FFT         | N=  100000 | p=4 | Med=   0.836 | Mean+-Std=   0.951 +-  0.265
-CPU_Parallel   | FFT         | N=  100000 | p=8 | Med=   0.898 | Mean+-Std=   1.244 +-  0.570
-CPU_Parallel   | FFT         | N= 1000000 | p=1 | Med=  11.962 | Mean+-Std=  12.346 +-  1.327
-CPU_Parallel   | FFT         | N= 1000000 | p=2 | Med=  12.879 | Mean+-Std=  12.768 +-  1.128
-CPU_Parallel   | FFT         | N= 1000000 | p=4 | Med=  11.936 | Mean+-Std=  13.123 +-  3.257
-CPU_Parallel   | FFT         | N= 1000000 | p=8 | Med=  12.049 | Mean+-Std=  11.799 +-  0.646
-CPU_Parallel   | FFT         | N=10000000 | p=1 | Med= 234.581 | Mean+-Std= 273.405 +- 84.699
-CPU_Parallel   | FFT         | N=10000000 | p=2 | Med= 303.266 | Mean+-Std= 350.574 +- 157.322
-CPU_Parallel   | FFT         | N=10000000 | p=4 | Med= 332.697 | Mean+-Std= 308.640 +- 60.997
-CPU_Parallel   | FFT         | N=10000000 | p=8 | Med= 449.587 | Mean+-Std= 383.939 +- 107.055
-CPU_Sequential | Correlation | N=   10000 | p=1 | Med=   1.517 | Mean+-Std=   1.538 +-  0.211
-CPU_Sequential | Correlation | N=  100000 | p=1 | Med=  13.935 | Mean+-Std=  14.299 +-  1.556
-CPU_Sequential | Correlation | N= 1000000 | p=1 | Med= 139.105 | Mean+-Std= 140.201 +-  3.442
-CPU_Sequential | Correlation | N=10000000 | p=1 | Med=2078.619 | Mean+-Std=2115.089 +- 476.397
-CPU_Sequential | FFT         | N=   10000 | p=1 | Med=   0.234 | Mean+-Std=   0.288 +-  0.112
-CPU_Sequential | FFT         | N=  100000 | p=1 | Med=   4.061 | Mean+-Std=   4.221 +-  0.885
-CPU_Sequential | FFT         | N= 1000000 | p=1 | Med=  35.474 | Mean+-Std=  38.862 +-  6.220
-CPU_Sequential | FFT         | N=10000000 | p=1 | Med= 628.903 | Mean+-Std= 628.905 +- 107.314
+CPU_Parallel   | Correlation | N=   10000 | p=1 | Med=   2.880 | Mean+-Std=   2.888 +-  0.445
+CPU_Parallel   | Correlation | N=   10000 | p=2 | Med=   1.636 | Mean+-Std=   1.763 +-  0.434
+CPU_Parallel   | Correlation | N=   10000 | p=4 | Med=   1.594 | Mean+-Std=   1.536 +-  0.345
+CPU_Parallel   | Correlation | N=   10000 | p=8 | Med=   1.243 | Mean+-Std=   1.299 +-  0.222
+CPU_Parallel   | Correlation | N=  100000 | p=1 | Med=  28.802 | Mean+-Std=  30.695 +-  3.849
+CPU_Parallel   | Correlation | N=  100000 | p=2 | Med=  15.335 | Mean+-Std=  16.036 +-  2.675
+CPU_Parallel   | Correlation | N=  100000 | p=4 | Med=  12.033 | Mean+-Std=  11.339 +-  2.164
+CPU_Parallel   | Correlation | N=  100000 | p=8 | Med=   9.799 | Mean+-Std=  10.013 +-  1.046
+CPU_Parallel   | Correlation | N= 1000000 | p=1 | Med= 224.605 | Mean+-Std= 220.276 +-  8.225
+CPU_Parallel   | Correlation | N= 1000000 | p=2 | Med= 139.993 | Mean+-Std= 138.697 +- 12.045
+CPU_Parallel   | Correlation | N= 1000000 | p=4 | Med= 107.339 | Mean+-Std= 107.555 +-  3.258
+CPU_Parallel   | Correlation | N= 1000000 | p=8 | Med= 117.488 | Mean+-Std= 140.968 +- 41.270
+CPU_Parallel   | Correlation | N=10000000 | p=1 | Med=3082.331 | Mean+-Std=3069.764 +- 156.470
+CPU_Parallel   | Correlation | N=10000000 | p=2 | Med=2216.377 | Mean+-Std=2161.159 +- 438.825
+CPU_Parallel   | Correlation | N=10000000 | p=4 | Med=1626.826 | Mean+-Std=1632.344 +- 183.403
+CPU_Parallel   | Correlation | N=10000000 | p=8 | Med=1929.740 | Mean+-Std=1907.172 +- 260.386
+CPU_Parallel   | FFT         | N=   10000 | p=1 | Med=   0.169 | Mean+-Std=   0.209 +-  0.104
+CPU_Parallel   | FFT         | N=   10000 | p=2 | Med=   0.144 | Mean+-Std=   0.150 +-  0.028
+CPU_Parallel   | FFT         | N=   10000 | p=4 | Med=   0.160 | Mean+-Std=   0.186 +-  0.051
+CPU_Parallel   | FFT         | N=   10000 | p=8 | Med=   0.125 | Mean+-Std=   0.144 +-  0.032
+CPU_Parallel   | FFT         | N=  100000 | p=1 | Med=   1.466 | Mean+-Std=   1.627 +-  0.302
+CPU_Parallel   | FFT         | N=  100000 | p=2 | Med=   1.564 | Mean+-Std=   1.647 +-  0.316
+CPU_Parallel   | FFT         | N=  100000 | p=4 | Med=   1.481 | Mean+-Std=   1.454 +-  0.068
+CPU_Parallel   | FFT         | N=  100000 | p=8 | Med=   1.562 | Mean+-Std=   1.576 +-  0.152
+CPU_Parallel   | FFT         | N= 1000000 | p=1 | Med=  16.954 | Mean+-Std=  17.059 +-  1.589
+CPU_Parallel   | FFT         | N= 1000000 | p=2 | Med=  16.982 | Mean+-Std=  17.827 +-  2.005
+CPU_Parallel   | FFT         | N= 1000000 | p=4 | Med=  19.918 | Mean+-Std=  19.740 +-  0.889
+CPU_Parallel   | FFT         | N= 1000000 | p=8 | Med=  24.152 | Mean+-Std=  31.484 +- 17.389
+CPU_Parallel   | FFT         | N=10000000 | p=1 | Med= 323.457 | Mean+-Std= 356.197 +- 88.488
+CPU_Parallel   | FFT         | N=10000000 | p=2 | Med= 345.961 | Mean+-Std= 350.523 +- 37.924
+CPU_Parallel   | FFT         | N=10000000 | p=4 | Med= 439.899 | Mean+-Std= 477.450 +- 82.708
+CPU_Parallel   | FFT         | N=10000000 | p=8 | Med= 580.189 | Mean+-Std= 567.799 +- 132.302
+CPU_Sequential | Correlation | N=   10000 | p=1 | Med=   2.023 | Mean+-Std=   2.071 +-  0.164
+CPU_Sequential | Correlation | N=  100000 | p=1 | Med=  27.043 | Mean+-Std=  37.308 +- 24.586
+CPU_Sequential | Correlation | N= 1000000 | p=1 | Med= 231.004 | Mean+-Std= 230.415 +-  6.778
+CPU_Sequential | Correlation | N=10000000 | p=1 | Med=2956.752 | Mean+-Std=2996.749 +- 157.370
+CPU_Sequential | FFT         | N=   10000 | p=1 | Med=   0.213 | Mean+-Std=   0.235 +-  0.070
+CPU_Sequential | FFT         | N=  100000 | p=1 | Med=  13.789 | Mean+-Std=  12.133 +-  5.329
+CPU_Sequential | FFT         | N= 1000000 | p=1 | Med=  56.344 | Mean+-Std=  56.691 +-  6.794
+CPU_Sequential | FFT         | N=10000000 | p=1 | Med=1341.925 | Mean+-Std=1290.866 +- 179.615
 
 === GPU (MEDIAN & MEAN +- STD) ===
 GPU_T4         | Correlation | N=   10000 | p=1 | Med=   0.238 | Mean+-Std=   0.219 +-  0.057
