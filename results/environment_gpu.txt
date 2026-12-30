@@ -1,0 +1,8 @@
+timestamp_utc: 2026-12-30T03:03:21.456688+00:00
+platform: Linux-6.6.159+-x86_64-with-glibc2.39
+python: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]
+numpy: 2.4.6
+cupy: 14.0.1
+gpu_name: Tesla T4
+total_vram_bytes: 15637086208
+multiprocessor_count: 40
