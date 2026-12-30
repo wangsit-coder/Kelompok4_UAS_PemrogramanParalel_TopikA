@@ -262,3 +262,6 @@ python -m unittest discover -s tests -v
 
 Tes ini memeriksa FFT paralel untuk p = 1, 2, 4, 8 dan korelasi paralel terhadap sekuensial, dengan galat
 di bawah 10⁻⁴.
+
+**Cold-start GPU (median 5 proses baru, ms; `results/coldstart_gpu.csv`).** Inisialisasi konteks CUDA dan pembuatan plan cuFFT pada panggilan pertama sekitar 230 ms (panggilan kedua 0,31 ms). Kompilasi NVRTC untuk `RawKernel` sekitar 20 ms (panggilan kedua 0,25 ms). Biaya inisialisasi konteks CUDA bukan biaya per panggilan dalam aplikasi nyata.
+

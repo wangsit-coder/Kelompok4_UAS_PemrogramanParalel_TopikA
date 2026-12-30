@@ -1,5 +1,3 @@
-# Generated from active .venv (WSL2 Ubuntu 22.04.5, Python 3.11.18)
-# Note: GPU benchmark (CuPy/CUDA) executed separately on Google Colab Tesla T4
 contourpy==1.3.2
 cycler==0.12.1
 fonttools==4.65.0
