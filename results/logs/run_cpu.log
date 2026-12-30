@@ -1,0 +1,134 @@
+== 1. Verifikasi dataset (SHA-256 terhadap manifest) ==
+VERIFY v2.0.0 <- /home/qarin/Kelompok4_UAS_PemrogramanParalel_TopikA/verified
+
+[topik_a]
+   [OK]    frames_sintetis_N2x128.npz  (sintetis)
+   [OK]    iq_stream_10M_complex64.npy  (sintetis)
+
+Ringkasan: A=LOLOS
+== 2. Uji kebenaran ==
+test_correlation_parallel_accuracy (test_correctness.TestRFCorrectness.test_correlation_parallel_accuracy) ... ok
+test_fft_parallel_accuracy (test_correctness.TestRFCorrectness.test_fft_parallel_accuracy) ... ok
+test_fft_and_correlation_per_size (test_correctness.TestRFCorrectnessPerN.test_fft_and_correlation_per_size) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.233s
+
+OK
+== 3. Benchmark CPU (sekuensial + strong scaling p=1,2,4,8) ==
+Mulai Benchmark CPU (Intel Core i7-1185G7)...
+Selesai N = 10000
+Selesai N = 100000
+Selesai N = 1000000
+Selesai N = 10000000
+Tersimpan di results/cpu_benchmark.csv! Max rel_error: 2.0107863463181275e-07
+== 4. Cold-start CPU (proses baru per pengukuran) ==
+[numba_corr p=1 run=1] first=887.97 ms  second=1.79 ms
+[numba_corr p=1 run=2] first=827.62 ms  second=1.69 ms
+[numba_corr p=1 run=3] first=846.82 ms  second=1.69 ms
+[numba_corr p=1 run=4] first=859.67 ms  second=1.76 ms
+[numba_corr p=1 run=5] first=851.34 ms  second=1.72 ms
+[numba_corr p=2 run=1] first=892.25 ms  second=0.88 ms
+[numba_corr p=2 run=2] first=866.66 ms  second=0.88 ms
+[numba_corr p=2 run=3] first=772.89 ms  second=0.97 ms
+[numba_corr p=2 run=4] first=717.59 ms  second=0.80 ms
+[numba_corr p=2 run=5] first=771.16 ms  second=0.87 ms
+[numba_corr p=4 run=1] first=766.79 ms  second=0.89 ms
+[numba_corr p=4 run=2] first=760.79 ms  second=0.81 ms
+[numba_corr p=4 run=3] first=735.11 ms  second=1.29 ms
+[numba_corr p=4 run=4] first=779.29 ms  second=0.59 ms
+[numba_corr p=4 run=5] first=729.07 ms  second=0.92 ms
+[numba_corr p=8 run=1] first=755.74 ms  second=0.50 ms
+[numba_corr p=8 run=2] first=752.21 ms  second=7.93 ms
+[numba_corr p=8 run=3] first=794.22 ms  second=0.49 ms
+[numba_corr p=8 run=4] first=754.87 ms  second=0.52 ms
+[numba_corr p=8 run=5] first=782.99 ms  second=0.66 ms
+[scipy_fft p=1 run=1] first=0.29 ms  second=0.09 ms
+[scipy_fft p=1 run=2] first=0.26 ms  second=0.09 ms
+[scipy_fft p=1 run=3] first=0.24 ms  second=0.12 ms
+[scipy_fft p=1 run=4] first=0.28 ms  second=0.10 ms
+[scipy_fft p=1 run=5] first=0.24 ms  second=0.08 ms
+[scipy_fft p=2 run=1] first=0.23 ms  second=0.08 ms
+[scipy_fft p=2 run=2] first=0.24 ms  second=0.08 ms
+[scipy_fft p=2 run=3] first=0.24 ms  second=0.08 ms
+[scipy_fft p=2 run=4] first=0.27 ms  second=0.11 ms
+[scipy_fft p=2 run=5] first=0.25 ms  second=0.08 ms
+[scipy_fft p=4 run=1] first=0.26 ms  second=0.08 ms
+[scipy_fft p=4 run=2] first=0.28 ms  second=0.09 ms
+[scipy_fft p=4 run=3] first=0.25 ms  second=0.14 ms
+[scipy_fft p=4 run=4] first=0.46 ms  second=0.14 ms
+[scipy_fft p=4 run=5] first=0.28 ms  second=0.09 ms
+[scipy_fft p=8 run=1] first=0.27 ms  second=0.09 ms
+[scipy_fft p=8 run=2] first=0.30 ms  second=0.09 ms
+[scipy_fft p=8 run=3] first=0.25 ms  second=0.11 ms
+[scipy_fft p=8 run=4] first=0.26 ms  second=0.09 ms
+[scipy_fft p=8 run=5] first=0.26 ms  second=0.09 ms
+Tersimpan di results/coldstart_cpu.csv (40 baris)
+== 5. Benchmark korelasi frame (throughput) CPU ==
+Selesai benchmark CPU untuk frames_sintetis_N2x128.npz!
+== 5b. Metrik deteksi (energy detector, oracle): Pd per modulasi & SNR, cek Pfa ==
+Pd rata-rata per SNR (semua modulasi, Pfa target = 0.01, detektor oracle):
+  SNR  -10 dB   n= 2500   Pd = 0.1156
+  SNR   -4 dB   n= 2500   Pd = 0.9340
+  SNR    0 dB   n= 2500   Pd = 1.0000
+  SNR    6 dB   n= 2500   Pd = 1.0000
+  SNR   12 dB   n= 2500   Pd = 1.0000
+  SNR   18 dB   n= 2500   Pd = 1.0000
+
+Verifikasi Pfa empiris (derau murni):
+  SNR  -10 dB   Pfa target = 0.010   empiris = 0.0106
+  SNR   -4 dB   Pfa target = 0.010   empiris = 0.0099
+  SNR    0 dB   Pfa target = 0.010   empiris = 0.0101
+  SNR    6 dB   Pfa target = 0.010   empiris = 0.0100
+  SNR   12 dB   Pfa target = 0.010   empiris = 0.0101
+  SNR   18 dB   Pfa target = 0.010   empiris = 0.0100
+
+Tersimpan: /home/qarin/Kelompok4_UAS_PemrogramanParalel_TopikA/results/detection_energy.csv dan /home/qarin/Kelompok4_UAS_PemrogramanParalel_TopikA/results/detection_pfa_check.csv
+== Pembuatan grafik dan ringkasan statistik ==
+=== 1. RINGKASAN METRIK CPU (MEDIAN) ===
+FFT         | N=   10000 | p=1 | T=   0.094 ms | S_abs= 1.51x | S_rel= 1.00x | E=1.00 | e_KF=   nan
+FFT         | N=   10000 | p=2 | T=   0.086 ms | S_abs= 1.65x | S_rel= 1.09x | E=0.55 | e_KF=0.8281
+FFT         | N=   10000 | p=4 | T=   0.098 ms | S_abs= 1.46x | S_rel= 0.97x | E=0.24 | e_KF=1.0478
+FFT         | N=   10000 | p=8 | T=   0.121 ms | S_abs= 1.18x | S_rel= 0.78x | E=0.10 | e_KF=1.3209
+FFT         | N=  100000 | p=1 | T=   0.749 ms | S_abs= 4.41x | S_rel= 1.00x | E=1.00 | e_KF=   nan
+FFT         | N=  100000 | p=2 | T=   0.864 ms | S_abs= 3.83x | S_rel= 0.87x | E=0.43 | e_KF=1.3073
+FFT         | N=  100000 | p=4 | T=   0.989 ms | S_abs= 3.34x | S_rel= 0.76x | E=0.19 | e_KF=1.4270
+FFT         | N=  100000 | p=8 | T=   1.359 ms | S_abs= 2.43x | S_rel= 0.55x | E=0.07 | e_KF=1.9303
+FFT         | N= 1000000 | p=1 | T=  10.509 ms | S_abs= 3.25x | S_rel= 1.00x | E=1.00 | e_KF=   nan
+FFT         | N= 1000000 | p=2 | T=  13.186 ms | S_abs= 2.59x | S_rel= 0.80x | E=0.40 | e_KF=1.5094
+FFT         | N= 1000000 | p=4 | T=  16.133 ms | S_abs= 2.12x | S_rel= 0.65x | E=0.16 | e_KF=1.7135
+FFT         | N= 1000000 | p=8 | T=  18.523 ms | S_abs= 1.85x | S_rel= 0.57x | E=0.07 | e_KF=1.8715
+FFT         | N=10000000 | p=1 | T= 259.282 ms | S_abs= 2.26x | S_rel= 1.00x | E=1.00 | e_KF=   nan
+FFT         | N=10000000 | p=2 | T= 230.390 ms | S_abs= 2.54x | S_rel= 1.13x | E=0.56 | e_KF=0.7771
+FFT         | N=10000000 | p=4 | T= 233.907 ms | S_abs= 2.50x | S_rel= 1.11x | E=0.28 | e_KF=0.8695
+FFT         | N=10000000 | p=8 | T= 257.118 ms | S_abs= 2.27x | S_rel= 1.01x | E=0.13 | e_KF=0.9905
+Correlation | N=   10000 | p=1 | T=   1.313 ms | S_abs= 0.99x | S_rel= 1.00x | E=1.00 | e_KF=   nan
+Correlation | N=   10000 | p=2 | T=   0.766 ms | S_abs= 1.69x | S_rel= 1.71x | E=0.86 | e_KF=0.1674
+Correlation | N=   10000 | p=4 | T=   0.526 ms | S_abs= 2.47x | S_rel= 2.50x | E=0.62 | e_KF=0.2005
+Correlation | N=   10000 | p=8 | T=   0.519 ms | S_abs= 2.50x | S_rel= 2.53x | E=0.32 | e_KF=0.3090
+Correlation | N=  100000 | p=1 | T=  12.686 ms | S_abs= 1.06x | S_rel= 1.00x | E=1.00 | e_KF=   nan
+Correlation | N=  100000 | p=2 | T=   7.516 ms | S_abs= 1.79x | S_rel= 1.69x | E=0.84 | e_KF=0.1848
+Correlation | N=  100000 | p=4 | T=   6.452 ms | S_abs= 2.08x | S_rel= 1.97x | E=0.49 | e_KF=0.3448
+Correlation | N=  100000 | p=8 | T=   4.671 ms | S_abs= 2.88x | S_rel= 2.72x | E=0.34 | e_KF=0.2779
+Correlation | N= 1000000 | p=1 | T= 130.370 ms | S_abs= 1.01x | S_rel= 1.00x | E=1.00 | e_KF=   nan
+Correlation | N= 1000000 | p=2 | T= 106.614 ms | S_abs= 1.24x | S_rel= 1.22x | E=0.61 | e_KF=0.6356
+Correlation | N= 1000000 | p=4 | T=  73.394 ms | S_abs= 1.80x | S_rel= 1.78x | E=0.44 | e_KF=0.4173
+Correlation | N= 1000000 | p=8 | T=  45.259 ms | S_abs= 2.92x | S_rel= 2.88x | E=0.36 | e_KF=0.2539
+Correlation | N=10000000 | p=1 | T=2348.622 ms | S_abs= 0.68x | S_rel= 1.00x | E=1.00 | e_KF=   nan
+Correlation | N=10000000 | p=2 | T=1211.688 ms | S_abs= 1.31x | S_rel= 1.94x | E=0.97 | e_KF=0.0318
+Correlation | N=10000000 | p=4 | T= 862.670 ms | S_abs= 1.84x | S_rel= 2.72x | E=0.68 | e_KF=0.1564
+Correlation | N=10000000 | p=8 | T= 770.276 ms | S_abs= 2.06x | S_rel= 3.05x | E=0.38 | e_KF=0.2320
+
+=== 2. RINGKASAN GPU T4 vs CPU TERBAIK (MEDIAN) ===
+FFT         | N=   10000 | CPU_Seq=   0.142 | CPU_Best=   0.086 | GPU_Tot=  0.202 (H2D=0.078, Kern=0.075, D2H=0.045) | vs_CPU_Best=  0.43x
+FFT         | N=  100000 | CPU_Seq=   3.306 | CPU_Best=   0.749 | GPU_Tot=  0.431 (H2D=0.194, Kern=0.032, D2H=0.199) | vs_CPU_Best=  1.74x
+FFT         | N= 1000000 | CPU_Seq=  34.185 | CPU_Best=  10.509 | GPU_Tot=  3.313 (H2D=1.840, Kern=0.246, D2H=1.172) | vs_CPU_Best=  3.17x
+FFT         | N=10000000 | CPU_Seq= 584.895 | CPU_Best= 230.390 | GPU_Tot= 51.625 (H2D=21.869, Kern=2.637, D2H=27.115) | vs_CPU_Best=  4.46x
+Correlation | N=   10000 | CPU_Seq=   1.298 | CPU_Best=   0.519 | GPU_Tot=  0.238 (H2D=0.080, Kern=0.048, D2H=0.056) | vs_CPU_Best=  2.18x
+Correlation | N=  100000 | CPU_Seq=  13.441 | CPU_Best=   4.671 | GPU_Tot=  0.482 (H2D=0.191, Kern=0.098, D2H=0.191) | vs_CPU_Best=  9.69x
+Correlation | N= 1000000 | CPU_Seq= 132.290 | CPU_Best=  45.259 | GPU_Tot=  3.875 (H2D=1.893, Kern=0.848, D2H=1.146) | vs_CPU_Best= 11.68x
+Correlation | N=10000000 | CPU_Seq=1586.892 | CPU_Best= 770.276 | GPU_Tot= 71.399 (H2D=23.464, Kern=14.926, D2H=31.887) | vs_CPU_Best= 10.79x
+
+Grafik selesai disimpan di results/fig1..fig3.png!
+Ringkasan statistik otomatis diperbarui di results/ringkasan_statistik.txt!
+Selesai. Hasil ada di results/.

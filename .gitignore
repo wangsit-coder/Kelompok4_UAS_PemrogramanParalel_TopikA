@@ -1,7 +1,10 @@
 .venv/
 .venv_wsl/
+venv/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+# Data mentah tidak boleh masuk repositori (lihat Bagian 5 TOR)
 verified/topik_a/*.npy
 verified/topik_a/*.npz
 verified/topik_a/*.pkl

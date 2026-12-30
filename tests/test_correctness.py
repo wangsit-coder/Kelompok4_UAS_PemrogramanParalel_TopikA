@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 import numpy as np
 import numba
 from src.rf_ops import (
@@ -32,3 +32,25 @@ class TestRFCorrectness(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestRFCorrectnessPerN(unittest.TestCase):
+    """Kriteria TOR: error relatif ternormalisasi < 1e-4 untuk SETIAP ukuran N, bukan satu ukuran saja."""
+
+    SIZES = [10_000, 100_000]
+
+    def test_fft_and_correlation_per_size(self):
+        from scipy.fft import fft
+        for n in self.SIZES:
+            rng = np.random.default_rng(2026 + n)
+            x = (rng.standard_normal(n) + 1j * rng.standard_normal(n)).astype(np.complex64)
+            h = x[:128].copy()
+            ref_fft = np.fft.fft(x)
+            ref_cor = correlate_sequential(x, h)
+            for p in (1, 2, 4, 8):
+                with self.subTest(N=n, p=p, op="FFT"):
+                    err = normalized_rel_error(ref_fft, fft(x, workers=p))
+                    self.assertLess(err, 1e-4, f"FFT N={n} p={p}: {err}")
+                with self.subTest(N=n, p=p, op="Correlation"):
+                    numba.set_num_threads(p)
+                    err = normalized_rel_error(ref_cor, correlate_parallel_cpu(x, h))
+                    self.assertLess(err, 1e-4, f"Correlation N={n} p={p}: {err}")
