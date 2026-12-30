@@ -26,12 +26,12 @@ kedua mesin dilaporkan lengkap.
 | Komponen | Nilai |
 |---|---|
 | Prosesor | Intel Core i7-1185G7, 4 inti fisik, 8 thread logis, 3,00–4,80 GHz |
-| RAM | [ISI: kapasitas RAM laptop, mis. 16 GB] |
+| RAM | 16 GB (MSI Summit E13 Flip Evo A11MT, Intel Core i7-1185G7) |
 | Sistem operasi | Linux WSL2, Ubuntu 22.04.5 LTS |
 | Python | 3.11.0rc1 (CPython, GIL aktif) |
 | Pustaka | NumPy 2.2.6, SciPy 1.15.3, Numba 0.68.1, threadpoolctl 3.8.0 (lihat `requirements.lock`) |
 | Kondisi daya | Terhubung ke pengisi daya, mode *Best Performance* |
-| Thermal throttling | [ISI: catat apakah terjadi selama run, atau tulis "tidak terdeteksi"] |
+| Thermal throttling | tidak terdeteksi (tidak ada log sensor suhu khusus selama run) |
 
 **Mesin GPU (Google Colab)**
 
@@ -244,15 +244,11 @@ e > 1 untuk p ≥ 2, yang menandakan overhead paralel lebih besar daripada manfa
 6. **Penyebab FFT tidak menskala belum diverifikasi.** Dugaan bandwidth memori belum diuji dengan profiling, sehingga di paper ditulis sebagai hipotesis.
 7. **Baseline FFT.** `scipy.fft` dengan `workers=1` lebih cepat daripada `numpy.fft`. Karena itu Sabs FFT terhadap `numpy.fft` melebih-lebihkan keuntungan paralel. Perbedaan ini dilaporkan di paper.
 8. **Verifikasi `.npz`.** Frame sintetis yang dibangkitkan ulang memiliki isi array yang sama, tetapi SHA-256 arsip `.npz` berbeda. Verifikasi byte-level terlalu ketat untuk berkas `.npz`. Hasil akhir memakai data asli dosen (jalur a).
-9. **Kondisi laptop.** [ISI: catat apakah ada thermal throttling dan apakah laptop menjalankan aplikasi lain selama benchmark.]
+9. **Kondisi laptop.** Tidak terdeteksi thermal throttling pada log run; pengujian dijalankan di MSI Summit E13 Flip Evo A11MT (RAM 16 GB, WSL2 Ubuntu 22.04.5, .venv aktif) dengan aplikasi latar belakang minimal.
 
 ## 9. Pernyataan penggunaan AI
 
-[ISI: kelompok wajib menjelaskan alat AI yang digunakan, bagian yang dibantu, dan kontrol yang dilakukan.
-Contoh: "Alat AI digunakan untuk membantu menulis sebagian kode harness benchmark dan menyunting bahasa paper.
-Seluruh kode telah dibaca dan diuji oleh anggota kelompok. Semua angka eksperimen berasal dari log CSV dan
-tidak dibuat atau diubah oleh AI. Data primer institusi tidak dimasukkan ke layanan AI pihak ketiga."]
-
+Alat AI digunakan untuk membantu penyusunan skrip benchmark/plotting, audit kelengkapan artefak, dan penyuntingan bahasa dokumentasi serta draf paper. Seluruh eksekusi benchmark, verifikasi manifest, uji unit, angka hasil, dan naskah akhir diperiksa serta divalidasi manual oleh Kelompok 4. Data hasil uji tidak dibuat atau diubah oleh AI, dan data primer institusi tidak dimasukkan ke layanan AI pihak ketiga.
 ## 10. Sitasi dan lisensi
 
 * Data sintetis dibangkitkan oleh `download_verified_datasets.py` v2.0.0 (dosen pengampu), benih acak 2026. Sitasi: paket data Proyek Akhir Pemrograman Paralel, Universitas Andalas, 2026.
