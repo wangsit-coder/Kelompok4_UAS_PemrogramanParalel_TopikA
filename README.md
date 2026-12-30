@@ -75,6 +75,7 @@ lingkungan CPU lokal. Perbedaan ini dicatat secara eksplisit dan dibahas di Bagi
 │   ├── detection_pfa_check.csv        # verifikasi Pfa empiris dari derau murni
 │   ├── coldstart_cpu.csv              # cold-start CPU (dihasilkan run_all.sh)
 │   ├── coldstart_gpu.csv              # cold-start GPU (dihasilkan notebook)
+│   ├── environment_gpu.txt                # spesifikasi lingkungan GPU (Colab T4)
 │   ├── ringkasan_statistik.txt        # dihasilkan oleh plot_results.py
 │   └── fig1..fig3 *.png               # grafik (300 DPI)
 └── verified/
