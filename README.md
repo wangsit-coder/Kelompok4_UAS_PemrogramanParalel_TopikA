@@ -88,8 +88,8 @@ lingkungan CPU lokal. Perbedaan ini dicatat secara eksplisit dan dibahas di Bagi
 Eksperimen CPU dijalankan di **Linux atau WSL2** dengan Python 3.11 atau lebih baru.
 
 ```bash
-python3.11 -m venv .venv_wsl
-source .venv_wsl/bin/activate
+python3.11 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.lock
 ```
 
