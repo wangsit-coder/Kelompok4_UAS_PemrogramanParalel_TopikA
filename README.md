@@ -210,7 +210,7 @@ pengukuran sinkron dan tidak ada waktu yang hilang di luar tiga komponen tersebu
 | Platform | Median (ms) | Keterangan |
 |---|---|---|
 | CPU sekuensial | 65,36 | `np.correlate`, thread BLAS dikunci ke 1 |
-| CPU paralel | 150,6 | Numba `prange`, p = 4 |
+| CPU paralel | 147,9 | Numba `prange`, p = 4 |
 | GPU T4 | 9,29 | CuPy `RawKernel` |
 
 Versi CPU paralel ternyata lebih lambat daripada baseline `np.correlate`. Baseline ini bukan versi

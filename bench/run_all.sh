@@ -40,5 +40,17 @@ echo "== 5b. Metrik deteksi (energy detector, oracle): Pd per modulasi & SNR, ce
 python bench/detection_metrics.py
 
 echo "== Pembuatan grafik dan ringkasan statistik =="
+# === PROFILE_MEMORY_INTEGRATION ===
+echo "== 5c. Profil memori per konfigurasi (proses terisolasi) =="
+MEM_GPU_FLAG=""
+if [[ "${GPU:-0}" == "1" ]]; then
+  MEM_GPU_FLAG="--include-gpu"
+fi
+python bench/profile_memory.py \
+  --data-path verified/topik_a/iq_stream_10M_complex64.npy \
+  --out results/memory_profile.csv \
+  $MEM_GPU_FLAG
+# === END PROFILE_MEMORY_INTEGRATION ===
+
 python bench/plot_results.py
 echo "Selesai. Hasil ada di results/."
