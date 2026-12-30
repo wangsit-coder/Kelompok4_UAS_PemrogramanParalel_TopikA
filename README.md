@@ -265,3 +265,13 @@ di bawah 10⁻⁴.
 
 **Cold-start GPU (median 5 proses baru, ms; `results/coldstart_gpu.csv`).** Inisialisasi konteks CUDA dan pembuatan plan cuFFT pada panggilan pertama sekitar 230 ms (panggilan kedua 0,31 ms). Kompilasi NVRTC untuk `RawKernel` sekitar 20 ms (panggilan kedua 0,25 ms). Biaya inisialisasi konteks CUDA bukan biaya per panggilan dalam aplikasi nyata.
 
+<!-- MEMORY_PROFILE_SECTION -->
+## Profil Memori (CPU & GPU)
+
+Pengukuran memori dijalankan per konfigurasi dalam proses terisolasi melalui `bench/profile_memory.py` (dan dipanggil dari `bench/run_all.sh`):
+
+- **CPU (WSL / laptop):** `results/memory_profile.csv` (mencatat `peak_rss_mb` via `ru_maxrss`; pada lingkungan tanpa GPU/CuPy, kolom `gpu_*` bernilai `0.0`).
+- **GPU (Colab T4):** `results/memory_profile_gpu.csv` (berisi baris `mode == "gpu"` saja, mencatat metrik alokasi/pool memori GPU terpisah agar tidak menimpa hasil CPU WSL).
+
+> **Catatan kolom waktu (`elapsed_ms`):** Nilai `elapsed_ms` pada `results/memory_profile.csv` dan `results/memory_profile_gpu.csv` **bukan** waktu benchmark resmi. Kolom tersebut memuat *overhead* eksekusi proses terisolasi, pemuatan/penyalinan data, dan sinkronisasi—sehingga tidak boleh disamakan dengan latensi/median benchmark utama.
+<!-- /MEMORY_PROFILE_SECTION -->
